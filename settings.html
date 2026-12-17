@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Manage local frontend demonstration preferences for NetGuard IDS.">
+  <title>Settings | NetGuard IDS</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/auth.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body data-page="settings">
+  <aside class="sidebar">
+    <a class="brand" href="index.html" aria-label="NetGuard IDS dashboard"><span class="brand-mark" aria-hidden="true">N</span><span class="brand-name">NETGUARD<span class="brand-subtitle">INTRUSION DETECTION</span></span></a>
+    <p class="nav-caption">WORKSPACE</p>
+    <nav aria-label="Main navigation">
+      <a class="nav-link" data-page-link="dashboard" href="index.html">Dashboard</a>
+      <a class="nav-link" data-page-link="upload" href="csv-detection.html">CSV Detection</a>
+      <a class="nav-link" data-page-link="results" href="results.html">Detection Results</a>
+      <a class="nav-link" data-page-link="model" href="model-info.html">Model Information</a>
+      <a class="nav-link" data-page-link="monitoring" href="live-monitoring.html">Live Monitoring</a>
+      <a class="nav-link" data-page-link="about" href="about.html">About Project</a>
+    </nav>
+    <div class="sidebar-foot">Frontend auth demonstration<br><small>Not production security</small></div>
+  </aside>
+  <main class="main-content">
+    <header class="topbar"><div><span class="eyebrow">ACCOUNT / PREFERENCES</span><h1>Settings</h1></div><span class="demo-label">LOCAL PREFERENCES</span></header>
+    <section class="page-intro"><h2>Sign-in preferences</h2><p>These preferences affect only this browser demonstration.</p></section>
+    <section class="panel settings-panel">
+      <form id="settingsForm">
+        <label class="remember-option" for="rememberPreference"><input id="rememberPreference" type="checkbox"><span>Remember me by default on this device</span></label>
+        <p class="small-note">When enabled on the login page, the demo session is kept in this browser until logout. Do not enable this on a shared device.</p>
+        <button class="button primary" type="submit">Save preferences</button>
+      </form>
+      <p class="form-message" id="settingsMessage" role="status" aria-live="polite"></p>
+    </section>
+    <div class="demo-security-notice" role="note">This preference is not a secure session control. Production remember-me behavior must be implemented with server-managed tokens and expiration.</div>
+  </main>
+</body>
+</html>

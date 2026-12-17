@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Register and manage organization network and server assets in the NetGuard frontend demo.">
+  <title>Network Management | NetGuard IDS</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/auth.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body data-page="network-management">
+  <aside class="sidebar">
+    <a class="brand" href="index.html" aria-label="NetGuard IDS dashboard"><span class="brand-mark" aria-hidden="true">N</span><span class="brand-name">NETGUARD<span class="brand-subtitle">INTRUSION DETECTION</span></span></a>
+    <p class="nav-caption">WORKSPACE</p>
+    <nav aria-label="Main navigation">
+      <a class="nav-link" data-page-link="dashboard" href="index.html">Dashboard</a>
+      <a class="nav-link" data-page-link="upload" href="csv-detection.html">CSV Detection</a>
+      <a class="nav-link" data-page-link="results" href="results.html">Detection Results</a>
+      <a class="nav-link" data-page-link="model" href="model-info.html">Model Information</a>
+      <a class="nav-link" data-page-link="monitoring" href="live-monitoring.html">Live Monitoring</a>
+      <a class="nav-link" data-page-link="about" href="about.html">About Project</a>
+    </nav>
+    <div class="sidebar-foot">Frontend auth demonstration<br><small>Not production security</small></div>
+  </aside>
+  <main class="main-content">
+    <header class="topbar"><div><span class="eyebrow">ORGANIZATION / INVENTORY</span><h1>Network Management</h1></div><span class="demo-label">ORGANIZATION ADMIN</span></header>
+    <section class="page-intro"><h2>Authorized networks and servers</h2><p>Maintain a browser-side inventory for the signed-in organization. This does not register or monitor real network assets.</p></section>
+    <div class="demo-security-notice" role="note">Frontend demonstration only. Network records are stored in this browser and scoped by organization ID in demo data. No assets are probed or contacted.</div>
+    <section class="panel network-form-panel">
+      <div class="panel-heading"><div><h2 id="networkFormTitle">Register a network or server</h2><p>Add an organization-owned asset reference.</p></div></div>
+      <form id="networkForm" class="management-form">
+        <input id="networkId" type="hidden">
+        <label for="networkName">Asset name<input id="networkName" name="name" required placeholder="Office gateway"></label>
+        <label for="networkAddress">Address or CIDR<input id="networkAddress" name="address" required placeholder="192.0.2.10 or 192.0.2.0/24"></label>
+        <label for="networkDescription">Description<input id="networkDescription" name="description" placeholder="Optional notes"></label>
+        <div class="form-actions"><button class="button primary" id="saveNetwork" type="submit">Register asset</button><button class="button secondary" id="cancelNetworkEdit" type="button" hidden>Cancel edit</button></div>
+      </form>
+      <p class="form-message" id="networkMessage" role="status" aria-live="polite"></p>
+    </section>
+    <section class="panel table-panel management-table-panel">
+      <div class="panel-heading"><div><h2>Organization asset inventory</h2><p id="networkCount">Registered assets in your organization</p></div></div>
+      <div class="table-scroll"><table><thead><tr><th scope="col">Asset</th><th scope="col">Address / CIDR</th><th scope="col">Description</th><th scope="col">Status</th><th scope="col">Actions</th></tr></thead><tbody id="networkRows"></tbody></table></div>
+    </section>
+    <footer class="footer-note">This inventory is not connected to packet capture. Production asset ownership and access must be enforced by the backend.</footer>
+  </main>
+</body>
+</html>

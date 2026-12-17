@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="View account details and change the current frontend demo password.">
+  <title>My Profile | NetGuard IDS</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/auth.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body data-page="profile">
+  <aside class="sidebar">
+    <a class="brand" href="index.html" aria-label="NetGuard IDS dashboard"><span class="brand-mark" aria-hidden="true">N</span><span class="brand-name">NETGUARD<span class="brand-subtitle">INTRUSION DETECTION</span></span></a>
+    <p class="nav-caption">WORKSPACE</p>
+    <nav aria-label="Main navigation">
+      <a class="nav-link" data-page-link="dashboard" href="index.html">Dashboard</a>
+      <a class="nav-link" data-page-link="upload" href="csv-detection.html">CSV Detection</a>
+      <a class="nav-link" data-page-link="results" href="results.html">Detection Results</a>
+      <a class="nav-link" data-page-link="model" href="model-info.html">Model Information</a>
+      <a class="nav-link" data-page-link="monitoring" href="live-monitoring.html">Live Monitoring</a>
+      <a class="nav-link" data-page-link="about" href="about.html">About Project</a>
+    </nav>
+    <div class="sidebar-foot">Frontend auth demonstration<br><small>Not production security</small></div>
+  </aside>
+  <main class="main-content">
+    <header class="topbar"><div><span class="eyebrow">ACCOUNT / SETTINGS</span><h1>My Profile</h1></div><span class="demo-label">DEMO ACCOUNT</span></header>
+    <section class="page-intro"><h2>Account details</h2><p>Review your organization identity and update your demo profile information.</p></section>
+    <div class="demo-security-notice" role="note">Frontend demonstration only. Profile and password changes are saved in this browser and are not protected by a backend identity service.</div>
+    <section class="panel profile-panel">
+      <div class="panel-heading"><div><h2>Profile information</h2></div></div>
+      <form id="profileForm" class="profile-form">
+        <label for="profileName">User name<input id="profileName" name="name" autocomplete="name" required></label>
+        <label for="profileEmail">Email address<input id="profileEmail" name="email" type="email" readonly></label>
+        <label for="profileOrganization">Organization<input id="profileOrganization" name="organization" readonly></label>
+        <label for="profileRole">Role<input id="profileRole" name="role" readonly></label>
+        <button class="button primary" type="submit">Save profile</button>
+      </form>
+      <p class="form-message" id="profileMessage" role="status" aria-live="polite"></p>
+    </section>
+    <section class="panel profile-panel">
+      <div class="panel-heading"><div><h2>Change password</h2><p>Update the password used by this local demo account.</p></div></div>
+      <form id="changePasswordForm" class="profile-form">
+        <label for="currentPassword">Current password<input id="currentPassword" type="password" autocomplete="current-password" required></label>
+        <label for="newPassword">New password<input id="newPassword" type="password" autocomplete="new-password" minlength="8" required></label>
+        <label for="confirmPassword">Confirm new password<input id="confirmPassword" type="password" autocomplete="new-password" minlength="8" required></label>
+        <button class="button primary" type="submit">Update password</button>
+      </form>
+      <p class="form-message" id="passwordMessage" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+</body>
+</html>

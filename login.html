@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore the NetGuard network intrusion detection project and sign in to the organization demonstration.">
+  <title>NetGuard IDS | Network Security</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/auth.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body class="auth-page" data-page="login">
+  <main class="cyber-landing">
+    <header class="cyber-header">
+      <a class="brand cyber-brand" href="login.html" aria-label="NetGuard IDS home">
+        <span class="brand-mark" aria-hidden="true">N</span>
+        <span class="brand-name">NETGUARD<span class="brand-subtitle">NETWORK SECURITY</span></span>
+      </a>
+      <nav class="cyber-nav" aria-label="Page sections">
+        <a href="#overview">Overview</a>
+        <a href="#capabilities">Capabilities</a>
+      </nav>
+      <button class="button primary cyber-login-button" id="openLogin" type="button" aria-haspopup="dialog" aria-controls="loginDialog">Sign in</button>
+    </header>
+
+    <section class="cyber-hero" id="overview" aria-labelledby="heroTitle">
+      <div class="cyber-hero-copy">
+        <p class="cyber-kicker"><span></span> NETWORK TRAFFIC ANALYSIS</p>
+        <h1 id="heroTitle">See what moves<br>across your network.</h1>
+        <p class="cyber-hero-description">A network intrusion detection project for examining traffic patterns, identifying suspicious activity, and reviewing classification results.</p>
+        <a class="cyber-text-link" href="#capabilities">Explore the project <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="cyber-hero-art" aria-label="Cybersecurity shield and connected network illustration" role="img">
+        <div class="cyber-art-grid" aria-hidden="true"></div>
+        <div class="cyber-art-ring" aria-hidden="true"></div>
+        <img src="assets/cyber-security-bg.svg" alt="" class="cyber-shield">
+        <span class="cyber-scan-line" aria-hidden="true"></span>
+        <span class="cyber-art-label" aria-hidden="true">NETWORK / DEFENSE</span>
+      </div>
+    </section>
+
+    <section class="cyber-capabilities" id="capabilities" aria-labelledby="capabilitiesTitle">
+      <div class="cyber-section-heading">
+        <p class="cyber-kicker">PROJECT OVERVIEW</p>
+        <h2 id="capabilitiesTitle">A closer look at network activity</h2>
+      </div>
+      <div class="cyber-feature-list">
+        <article class="cyber-feature">
+          <span class="cyber-feature-number">01</span>
+          <h3>Traffic analysis</h3>
+          <p>Inspect structured network-flow records and view a clear sample of the submitted data.</p>
+        </article>
+        <article class="cyber-feature">
+          <span class="cyber-feature-number">02</span>
+          <h3>Threat classification</h3>
+          <p>Review NORMAL and ATTACK categories in a prototype detection workflow.</p>
+        </article>
+        <article class="cyber-feature">
+          <span class="cyber-feature-number">03</span>
+          <h3>Result review</h3>
+          <p>Search, filter, and export demonstration results for further inspection.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="cyber-demo-note" id="projectNote" aria-label="Demonstration limitation">
+      <span class="cyber-demo-indicator" aria-hidden="true"></span>
+      <p><strong>Academic frontend prototype.</strong> The interface uses demonstration data; live packet capture and model inference are not active.</p>
+    </section>
+
+    <footer class="cyber-footer">
+      <span>AI-Based Real-Time Network Intrusion Detection System</span>
+      <span>CICIDS2017 project · XGBoost model</span>
+    </footer>
+  </main>
+
+  <dialog class="login-dialog" id="loginDialog" aria-labelledby="loginDialogHeading">
+    <div class="login-dialog-header">
+      <span class="login-section-label">NETGUARD IDS <span>/</span> ORGANIZATION ACCESS</span>
+      <button class="login-dialog-close" id="closeLogin" type="button" aria-label="Close sign-in dialog">×</button>
+    </div>
+    <div class="login-dialog-content">
+      <h2 id="loginDialogHeading">Sign in</h2>
+      <p class="auth-description">Use the credentials provided by your Organization Admin.</p>
+
+      <form id="loginForm" class="auth-form">
+        <label for="loginEmail">Email address</label>
+        <input id="loginEmail" name="email" type="email" autocomplete="username" placeholder="name@organization.com" required autofocus>
+
+        <div class="password-label-row">
+          <label for="loginPassword">Password</label>
+          <a href="forgot-password.html">Forgot password?</a>
+        </div>
+        <div class="password-input-wrap">
+          <input id="loginPassword" name="password" type="password" autocomplete="current-password" required>
+          <button id="togglePassword" class="password-toggle" type="button" aria-pressed="false">Show</button>
+        </div>
+
+        <label class="remember-option" for="rememberMe">
+          <input id="rememberMe" name="rememberMe" type="checkbox">
+          <span>Remember me on this device</span>
+        </label>
+
+        <p id="loginError" class="form-message error-message" role="alert" aria-live="polite"></p>
+        <button class="button primary auth-submit" type="submit">Sign in</button>
+      </form>
+
+      <div class="demo-credentials">
+        <strong>Demo account</strong>
+        <span>Email: <code>admin@netguard.demo</code></span>
+        <span>Password: <code>DemoAdmin123!</code></span>
+      </div>
+      <p class="auth-security-note">Frontend demonstration only; do not use real credentials.</p>
+      <p class="no-registration">Accounts are provisioned by an Organization Admin. Public registration is disabled.</p>
+    </div>
+  </dialog>
+</body>
+</html>

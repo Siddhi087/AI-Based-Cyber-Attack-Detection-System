@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Dashboard for the AI-Based Network Intrusion Detection System academic frontend prototype.">
+  <title>Dashboard | NetGuard IDS</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body data-page="dashboard">
+  <aside class="sidebar">
+    <a class="brand" href="index.html" aria-label="NetGuard IDS dashboard">
+      <span class="brand-mark" aria-hidden="true">N</span>
+      <span class="brand-name">NETGUARD<span class="brand-subtitle">INTRUSION DETECTION</span></span>
+    </a>
+    <p class="nav-caption">WORKSPACE</p>
+    <nav aria-label="Main navigation">
+      <a class="nav-link" data-page-link="dashboard" href="index.html">Dashboard</a>
+      <a class="nav-link" data-page-link="upload" href="csv-detection.html">CSV Detection</a>
+      <a class="nav-link" data-page-link="results" href="results.html">Detection Results</a>
+      <a class="nav-link" data-page-link="model" href="model-info.html">Model Information</a>
+      <a class="nav-link" data-page-link="monitoring" href="live-monitoring.html">Live Monitoring</a>
+      <a class="nav-link" data-page-link="about" href="about.html">About Project</a>
+    </nav>
+    <div class="sidebar-foot">Academic project prototype<br><small>Standalone demonstration</small></div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <div>
+        <span class="eyebrow">NETWORK SECURITY / OVERVIEW</span>
+        <h1>Dashboard</h1>
+      </div>
+      <span class="demo-label">DEMONSTRATION MODE</span>
+    </header>
+
+    <section class="page-intro">
+      <h2>AI-Based Real-Time Network Intrusion Detection System</h2>
+      <p>Explore network traffic classification using the CICIDS2017 dataset and an XGBoost-based project model.</p>
+      <p class="dashboard-identity" id="dashboardIdentity"></p>
+    </section>
+
+    <div class="access-denied-notice" id="accessDeniedNotice" role="alert" hidden>You do not have permission to access that page. Organization Admin access is required.</div>
+
+    <section class="dashboard-notice" aria-label="Demonstration data notice">
+      <strong>Dataset demonstration statistics</strong>
+      <span>These values summarize the project dataset and do not represent live network traffic or current model inference.</span>
+    </section>
+
+    <section class="dashboard-metrics" aria-label="Dataset summary">
+      <article class="metric">
+        <span>Total records</span>
+        <strong>283,074</strong>
+        <small>CICIDS2017 project sample</small>
+      </article>
+      <article class="metric">
+        <span>Normal records</span>
+        <strong class="normal-value">227,436</strong>
+        <small>Approx. 80.34% of records</small>
+      </article>
+      <article class="metric">
+        <span>Attack records</span>
+        <strong class="attack-value">55,638</strong>
+        <small>Approx. 19.66% of records</small>
+      </article>
+      <article class="metric">
+        <span>Attack percentage</span>
+        <strong>19.66%</strong>
+        <small>Approximate project-reported share</small>
+      </article>
+    </section>
+
+    <section class="dashboard-chart-grid" aria-label="Dataset traffic analysis">
+      <article class="panel dashboard-chart-panel">
+        <div class="panel-heading">
+          <div>
+            <h2>Traffic class composition</h2>
+            <p>NORMAL and ATTACK record share</p>
+          </div>
+          <span class="tag">DATASET TOTALS</span>
+        </div>
+        <div class="dashboard-chart-wrap">
+          <canvas id="classCompositionChart" aria-label="Doughnut chart showing NORMAL and ATTACK dataset proportions"></canvas>
+        </div>
+      </article>
+
+      <article class="panel dashboard-chart-panel">
+        <div class="panel-heading">
+          <div>
+            <h2>Records by classification</h2>
+            <p>Counts from the supplied project dataset totals</p>
+          </div>
+          <span class="tag">DATASET TOTALS</span>
+        </div>
+        <div class="dashboard-chart-wrap">
+          <canvas id="classCountChart" aria-label="Bar chart comparing NORMAL and ATTACK record counts"></canvas>
+        </div>
+      </article>
+
+      <article class="panel dashboard-chart-panel dashboard-chart-wide">
+        <div class="panel-heading">
+          <div>
+            <h2>Traffic class proportions</h2>
+            <p>Approximate class shares reported for the project</p>
+          </div>
+          <span class="tag">DERIVED DATA</span>
+        </div>
+        <div class="dashboard-chart-wrap dashboard-chart-short">
+          <canvas id="classShareChart" aria-label="Horizontal bar chart showing the percentage of NORMAL and ATTACK records"></canvas>
+        </div>
+        <p class="chart-footnote">Percentages are approximate project-reported values. Charts describe dataset composition only; no time-based or live traffic history is shown.</p>
+      </article>
+    </section>
+
+    <section class="panel dashboard-table-panel">
+      <div class="panel-heading">
+        <div>
+          <h2>Recent detection activity</h2>
+          <p>Sample records for interface demonstration; predictions are simulated.</p>
+        </div>
+        <a class="text-link" href="results.html">View results <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Record ID</th>
+              <th scope="col">Prediction</th>
+              <th scope="col">Confidence</th>
+              <th scope="col">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>DEMO-0001</td>
+              <td><span class="classification-pill attack">ATTACK</span></td>
+              <td>97.4%</td>
+              <td>Simulated result</td>
+            </tr>
+            <tr>
+              <td>DEMO-0002</td>
+              <td><span class="classification-pill normal">NORMAL</span></td>
+              <td>98.1%</td>
+              <td>Simulated result</td>
+            </tr>
+            <tr>
+              <td>DEMO-0003</td>
+              <td><span class="classification-pill normal">NORMAL</span></td>
+              <td>95.2%</td>
+              <td>Simulated result</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel dashboard-system-panel">
+      <div class="panel-heading">
+        <div>
+          <h2>System information</h2>
+          <p>Project configuration and current frontend mode</p>
+        </div>
+      </div>
+      <dl class="system-details">
+        <div><dt>Model</dt><dd>XGBoost</dd></div>
+        <div><dt>Dataset</dt><dd>CICIDS2017</dd></div>
+        <div><dt>Classification</dt><dd>Binary · NORMAL / ATTACK</dd></div>
+        <div><dt>Input features</dt><dd>78 numerical features</dd></div>
+        <div><dt>Operating mode</dt><dd>Frontend Demonstration</dd></div>
+      </dl>
+    </section>
+
+    <footer class="footer-note">Standalone academic prototype · No live traffic is captured and no model inference is performed by this dashboard.</footer>
+  </main>
+</body>
+</html>

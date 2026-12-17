@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Manage Security Analyst accounts for the current organization demo.">
+  <title>User Management | NetGuard IDS</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/auth.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body data-page="user-management">
+  <aside class="sidebar">
+    <a class="brand" href="index.html" aria-label="NetGuard IDS dashboard"><span class="brand-mark" aria-hidden="true">N</span><span class="brand-name">NETGUARD<span class="brand-subtitle">INTRUSION DETECTION</span></span></a>
+    <p class="nav-caption">WORKSPACE</p>
+    <nav aria-label="Main navigation">
+      <a class="nav-link" data-page-link="dashboard" href="index.html">Dashboard</a>
+      <a class="nav-link" data-page-link="upload" href="csv-detection.html">CSV Detection</a>
+      <a class="nav-link" data-page-link="results" href="results.html">Detection Results</a>
+      <a class="nav-link" data-page-link="model" href="model-info.html">Model Information</a>
+      <a class="nav-link" data-page-link="monitoring" href="live-monitoring.html">Live Monitoring</a>
+      <a class="nav-link" data-page-link="about" href="about.html">About Project</a>
+    </nav>
+    <div class="sidebar-foot">Frontend auth demonstration<br><small>Not production security</small></div>
+  </aside>
+  <main class="main-content">
+    <header class="topbar"><div><span class="eyebrow">ORGANIZATION / ACCESS</span><h1>User Management</h1></div><span class="demo-label">ORGANIZATION ADMIN</span></header>
+    <section class="page-intro"><h2>Security Analyst accounts</h2><p>Create and manage accounts scoped to your organization. Public registration is disabled.</p></section>
+    <div class="demo-security-notice" role="note">Frontend demonstration only. Accounts are stored in this browser; this is not secure authentication and must not be used for real credentials.</div>
+    <section class="panel user-form-panel">
+      <div class="panel-heading"><div><h2 id="analystFormTitle">Add Security Analyst</h2><p>Analysts are assigned to your organization and cannot change their role.</p></div></div>
+      <form id="analystForm" class="management-form">
+        <input id="analystId" type="hidden">
+        <label for="analystName">Full name<input id="analystName" name="name" autocomplete="name" required></label>
+        <label for="analystEmail">Email address<input id="analystEmail" name="email" type="email" autocomplete="email" required></label>
+        <label for="analystPassword">Initial password<input id="analystPassword" name="password" type="password" minlength="8" autocomplete="new-password" required></label>
+        <div class="form-actions"><button class="button primary" id="saveAnalyst" type="submit">Create analyst</button><button class="button secondary" id="cancelAnalystEdit" type="button" hidden>Cancel edit</button></div>
+      </form>
+      <p class="form-message" id="analystMessage" role="status" aria-live="polite"></p>
+    </section>
+    <section class="panel table-panel management-table-panel">
+      <div class="panel-heading"><div><h2>Organization analysts</h2><p id="analystCount">Accounts in your organization</p></div></div>
+      <div class="table-scroll"><table><thead><tr><th scope="col">Name</th><th scope="col">Email</th><th scope="col">Role</th><th scope="col">Status</th><th scope="col">Actions</th></tr></thead><tbody id="analystRows"></tbody></table></div>
+    </section>
+    <footer class="footer-note">Only Security Analyst accounts in the signed-in organization are listed. Backend authorization is required for production.</footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Planned live monitoring interface; packet capture and real-time detection are not yet available.">
+  <title>Live Monitoring | NetGuard IDS</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/auth.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body data-page="monitoring">
+  <aside class="sidebar">
+    <a class="brand" href="index.html" aria-label="NetGuard IDS dashboard">
+      <span class="brand-mark" aria-hidden="true">N</span>
+      <span class="brand-name">NETGUARD<span class="brand-subtitle">INTRUSION DETECTION</span></span>
+    </a>
+    <p class="nav-caption">WORKSPACE</p>
+    <nav aria-label="Main navigation">
+      <a class="nav-link" data-page-link="dashboard" href="index.html">Dashboard</a>
+      <a class="nav-link" data-page-link="upload" href="csv-detection.html">CSV Detection</a>
+      <a class="nav-link" data-page-link="results" href="results.html">Detection Results</a>
+      <a class="nav-link" data-page-link="model" href="model-info.html">Model Information</a>
+      <a class="nav-link" data-page-link="monitoring" href="live-monitoring.html">Live Monitoring</a>
+      <a class="nav-link" data-page-link="about" href="about.html">About Project</a>
+    </nav>
+    <div class="sidebar-foot">Academic project prototype<br><small>Standalone demonstration</small></div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <div>
+        <span class="eyebrow">NETWORK SECURITY / MONITORING</span>
+        <h1>Live Monitoring</h1>
+      </div>
+      <span class="demo-label">NOT AVAILABLE</span>
+    </header>
+
+    <section class="page-intro">
+      <h2>Network traffic monitor</h2>
+      <p>Interface layout for the planned monitoring capability. This prototype does not access network interfaces.</p>
+    </section>
+
+    <section class="monitoring-notice" role="note">
+      <strong>Live packet capture, network flow extraction and real-time model integration are currently under development. This module will be connected to the trained detection model in a future implementation.</strong>
+    </section>
+
+    <section class="panel monitor-setup-panel" aria-labelledby="monitorSetupTitle">
+      <div class="panel-heading">
+        <div>
+          <h2 id="monitorSetupTitle">Monitoring controls</h2>
+          <p>Controls are unavailable until packet capture and model integration are implemented.</p>
+        </div>
+        <span class="tag">NOT CONNECTED</span>
+      </div>
+      <div class="monitor-setup">
+        <label class="monitor-interface">
+          <span>Network interface</span>
+          <select id="networkInterface" disabled>
+            <option>Interface selection unavailable</option>
+          </select>
+        </label>
+        <div class="monitor-buttons">
+          <button class="button primary" id="startMonitoring" type="button" disabled>Start Monitoring</button>
+          <button class="button secondary" id="stopMonitoring" type="button" disabled>Stop Monitoring</button>
+        </div>
+      </div>
+      <p class="monitor-disabled-note">Monitoring cannot be started from this frontend. No packets are captured or analyzed.</p>
+      <div class="monitor-status-line" aria-live="polite">
+        <span class="status-indicator planned" aria-hidden="true"></span>
+        <strong>Module status:</strong> Under development
+      </div>
+    </section>
+
+    <section class="monitor-stat-grid" aria-label="Monitoring statistics unavailable">
+      <article class="metric"><span>Packets captured</span><strong>—</strong><small>Not available</small></article>
+      <article class="metric"><span>Flows analyzed</span><strong>—</strong><small>Not available</small></article>
+      <article class="metric"><span>NORMAL traffic</span><strong>—</strong><small>Not available</small></article>
+      <article class="metric"><span>ATTACK traffic</span><strong>—</strong><small>Not available</small></article>
+    </section>
+
+    <section class="panel monitoring-alerts-panel">
+      <div class="panel-heading">
+        <div>
+          <h2>Recent alerts</h2>
+          <p>No live alert feed is connected.</p>
+        </div>
+        <span class="tag">NO LIVE DATA</span>
+      </div>
+      <div class="monitor-empty-state">
+        <strong>Alerts are not available in this prototype.</strong>
+        <span>Real-time detection has not been connected; no sample live alerts are displayed.</span>
+      </div>
+    </section>
+
+    <section class="panel monitoring-traffic-panel">
+      <div class="panel-heading">
+        <div>
+          <h2>Network traffic</h2>
+          <p>Flow-level records will appear here after live integration.</p>
+        </div>
+        <span class="tag">NO LIVE DATA</span>
+      </div>
+      <div class="table-scroll">
+        <table class="monitoring-table">
+          <thead>
+            <tr>
+              <th scope="col">Time</th>
+              <th scope="col">Source</th>
+              <th scope="col">Destination</th>
+              <th scope="col">Protocol</th>
+              <th scope="col">Prediction</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="empty-state" colspan="5">No network traffic is being captured or displayed.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="footer-note">Live packet capture, flow extraction and trained-model integration are not operational in this frontend prototype.</footer>
+  </main>
+</body>
+</html>

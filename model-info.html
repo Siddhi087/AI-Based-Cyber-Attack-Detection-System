@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Dataset, algorithm and preliminary evaluation details for the NetGuard IDS project.">
+  <title>Model Information | NetGuard IDS</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/auth.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body data-page="model">
+  <aside class="sidebar">
+    <a class="brand" href="index.html" aria-label="NetGuard IDS dashboard">
+      <span class="brand-mark" aria-hidden="true">N</span>
+      <span class="brand-name">NETGUARD<span class="brand-subtitle">INTRUSION DETECTION</span></span>
+    </a>
+    <p class="nav-caption">WORKSPACE</p>
+    <nav aria-label="Main navigation">
+      <a class="nav-link" data-page-link="dashboard" href="index.html">Dashboard</a>
+      <a class="nav-link" data-page-link="upload" href="csv-detection.html">CSV Detection</a>
+      <a class="nav-link" data-page-link="results" href="results.html">Detection Results</a>
+      <a class="nav-link" data-page-link="model" href="model-info.html">Model Information</a>
+      <a class="nav-link" data-page-link="monitoring" href="live-monitoring.html">Live Monitoring</a>
+      <a class="nav-link" data-page-link="about" href="about.html">About Project</a>
+    </nav>
+    <div class="sidebar-foot">Academic project prototype<br><small>Standalone demonstration</small></div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <div>
+        <span class="eyebrow">NETWORK SECURITY / MODEL REFERENCE</span>
+        <h1>Model Information</h1>
+      </div>
+      <span class="demo-label">PRELIMINARY EVALUATION</span>
+    </header>
+
+    <section class="page-intro">
+      <h2>Model and dataset overview</h2>
+      <p>Project configuration and preliminary evaluation results for binary network traffic classification.</p>
+    </section>
+
+    <section class="model-configuration-grid" aria-label="Dataset and model configuration">
+      <article class="panel model-info-panel">
+        <div class="panel-heading">
+          <div><h2>Dataset</h2><p>Selected traffic classification dataset</p></div>
+          <span class="tag">CICIDS2017</span>
+        </div>
+        <dl class="model-detail-list">
+          <div><dt>Dataset type</dt><dd>Network traffic intrusion detection</dd></div>
+          <div><dt>Total sampled records</dt><dd>283,074</dd></div>
+          <div><dt>Features used</dt><dd>78 numerical features</dd></div>
+          <div><dt>Target classes</dt><dd>NORMAL / ATTACK</dd></div>
+        </dl>
+      </article>
+      <article class="panel model-info-panel">
+        <div class="panel-heading">
+          <div><h2>Model configuration</h2><p>Current project training setup</p></div>
+          <span class="tag">BINARY CLASSIFICATION</span>
+        </div>
+        <dl class="model-detail-list">
+          <div><dt>Algorithm</dt><dd>XGBoost</dd></div>
+          <div><dt>Preprocessing</dt><dd>Imputation pipeline</dd></div>
+          <div><dt>Missing / infinite values</dt><dd>Handled during preprocessing</dd></div>
+          <div><dt>Train-test split</dt><dd>80:20, stratified</dd></div>
+        </dl>
+      </article>
+    </section>
+
+    <section class="evaluation-section" aria-labelledby="evaluationTitle">
+      <div class="section-title-row">
+        <div>
+          <h2 id="evaluationTitle">Preliminary model evaluation</h2>
+          <p>Reported metrics for the random stratified train-test split</p>
+        </div>
+        <span class="demo-label">NOT A LIVE PERFORMANCE MEASURE</span>
+      </div>
+      <div class="evaluation-metrics">
+        <article class="metric"><span>Accuracy</span><strong>99.91%</strong><small>All classes</small></article>
+        <article class="metric"><span>ATTACK precision</span><strong>99.72%</strong><small>Positive prediction quality</small></article>
+        <article class="metric"><span>ATTACK recall</span><strong>99.82%</strong><small>Positive class coverage</small></article>
+        <article class="metric"><span>ATTACK F1-score</span><strong>99.77%</strong><small>Precision / recall balance</small></article>
+      </div>
+    </section>
+
+    <div class="evaluation-caveat" role="note">
+      These are preliminary evaluation results from a random stratified train-test split. Performance may be optimistic because of possible duplicate or highly similar records in the dataset. Further validation using an independent or time-based split is required.
+    </div>
+
+    <section class="panel confusion-panel" aria-labelledby="confusionTitle">
+      <div class="panel-heading">
+        <div>
+          <h2 id="confusionTitle">Confusion matrix</h2>
+          <p>Counts for the preliminary evaluation split</p>
+        </div>
+        <span class="tag">56,615 TEST RECORDS</span>
+      </div>
+      <div class="confusion-table-wrap">
+        <table class="confusion-table">
+          <caption>Actual classes by predicted classes</caption>
+          <thead>
+            <tr>
+              <th scope="col">Actual \ Predicted</th>
+              <th scope="col">NORMAL</th>
+              <th scope="col">ATTACK</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">NORMAL</th>
+              <td class="matrix-correct">45,456<span>Correctly classified</span></td>
+              <td class="matrix-error">31<span>False positives</span></td>
+            </tr>
+            <tr>
+              <th scope="row">ATTACK</th>
+              <td class="matrix-error">20<span>False negatives</span></td>
+              <td class="matrix-correct">11,108<span>Correctly classified</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="matrix-footnote">Diagonal cells are correct classifications; off-diagonal cells are errors. Counts sum to the 20% test split.</p>
+    </section>
+
+    <section class="panel feature-importance-panel">
+      <div class="panel-heading">
+        <div>
+          <h2>Feature importance</h2>
+          <p>Model interpretation</p>
+        </div>
+        <span class="tag">PENDING ANALYSIS</span>
+      </div>
+      <div class="feature-placeholder">
+        <strong>Feature importance values are not available yet.</strong>
+        <p>Actual feature names, scores and rankings will be added after analysis of the trained model. No values are estimated or fabricated in this prototype.</p>
+      </div>
+    </section>
+
+    <footer class="footer-note">Evaluation values are preliminary project results. Interactive frontend predictions on other pages are independent simulated examples.</footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Project overview, technologies, system architecture and future scope for NetGuard IDS.">
+  <title>About Project | NetGuard IDS</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/auth.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body data-page="about">
+  <aside class="sidebar">
+    <a class="brand" href="index.html" aria-label="NetGuard IDS dashboard">
+      <span class="brand-mark" aria-hidden="true">N</span>
+      <span class="brand-name">NETGUARD<span class="brand-subtitle">INTRUSION DETECTION</span></span>
+    </a>
+    <p class="nav-caption">WORKSPACE</p>
+    <nav aria-label="Main navigation">
+      <a class="nav-link" data-page-link="dashboard" href="index.html">Dashboard</a>
+      <a class="nav-link" data-page-link="upload" href="csv-detection.html">CSV Detection</a>
+      <a class="nav-link" data-page-link="results" href="results.html">Detection Results</a>
+      <a class="nav-link" data-page-link="model" href="model-info.html">Model Information</a>
+      <a class="nav-link" data-page-link="monitoring" href="live-monitoring.html">Live Monitoring</a>
+      <a class="nav-link" data-page-link="about" href="about.html">About Project</a>
+    </nav>
+    <div class="sidebar-foot">Academic project prototype<br><small>Standalone demonstration</small></div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <div>
+        <span class="eyebrow">NETWORK SECURITY / PROJECT</span>
+        <h1>About Project</h1>
+      </div>
+      <span class="demo-label">ACADEMIC PROJECT</span>
+    </header>
+
+    <section class="page-intro">
+      <h2>AI-Based Real-Time Network Intrusion Detection System</h2>
+      <p>A B.Tech major project exploring machine-learning-based classification of network traffic.</p>
+    </section>
+
+    <section class="panel about-section">
+      <div class="panel-heading">
+        <div><h2>Problem statement</h2></div>
+      </div>
+      <p class="about-copy">Traditional network security systems may struggle to identify malicious traffic efficiently as network activity grows in volume and complexity. This project explores the use of machine learning to classify network traffic and identify activity that may require further investigation.</p>
+    </section>
+
+    <section class="panel about-section">
+      <div class="panel-heading">
+        <div><h2>Project objectives</h2></div>
+      </div>
+      <ul class="objective-list">
+        <li>Analyze numerical network traffic features.</li>
+        <li>Classify traffic into NORMAL and ATTACK categories.</li>
+        <li>Develop a machine-learning-based intrusion detection approach.</li>
+        <li>Provide an interface for traffic classification and analysis.</li>
+        <li>Work towards real-time network intrusion detection.</li>
+      </ul>
+    </section>
+
+    <section class="panel about-section">
+      <div class="panel-heading">
+        <div><h2>Technologies and dataset</h2><p>Tools used across the project and its frontend prototype</p></div>
+      </div>
+      <ul class="technology-list" aria-label="Project technologies">
+        <li>Python</li>
+        <li>XGBoost</li>
+        <li>Scikit-learn</li>
+        <li>Pandas</li>
+        <li>NumPy</li>
+        <li>CICIDS2017</li>
+        <li>HTML5</li>
+        <li>CSS3</li>
+        <li>JavaScript</li>
+        <li>Chart.js</li>
+      </ul>
+      <p class="about-copy">The frontend is a standalone browser prototype built with HTML, CSS, vanilla JavaScript and Chart.js. It is not connected to the separately maintained model artifacts or inference script.</p>
+    </section>
+
+    <section class="panel about-section architecture-section">
+      <div class="panel-heading">
+        <div>
+          <h2>System architecture</h2>
+          <p>Intended processing path; real-time integration is not yet implemented.</p>
+        </div>
+      </div>
+      <div class="architecture-flow" aria-label="Network Traffic to Flow Extraction to Data Preprocessing to XGBoost Model to NORMAL or ATTACK Classification to Results Dashboard">
+        <div class="architecture-node">
+          <strong>Network Traffic</strong>
+          <span>Input source</span>
+        </div>
+        <span class="architecture-arrow" aria-hidden="true">&rarr;</span>
+        <div class="architecture-node in-development">
+          <strong>Flow Extraction</strong>
+          <span>Under development</span>
+        </div>
+        <span class="architecture-arrow" aria-hidden="true">&rarr;</span>
+        <div class="architecture-node">
+          <strong>Data Preprocessing</strong>
+          <span>Feature preparation</span>
+        </div>
+        <span class="architecture-arrow" aria-hidden="true">&rarr;</span>
+        <div class="architecture-node">
+          <strong>XGBoost Model</strong>
+          <span>Trained separately</span>
+        </div>
+        <span class="architecture-arrow" aria-hidden="true">&rarr;</span>
+        <div class="architecture-node">
+          <strong>NORMAL / ATTACK</strong>
+          <span>Classification</span>
+        </div>
+        <span class="architecture-arrow" aria-hidden="true">&rarr;</span>
+        <div class="architecture-node frontend-node">
+          <strong>Results Dashboard</strong>
+          <span>Frontend prototype</span>
+        </div>
+      </div>
+      <p class="architecture-note">Live flow extraction and real-time connection between the model and dashboard remain under development. This diagram describes the intended system, not an active pipeline.</p>
+    </section>
+
+    <section class="about-status-grid" aria-label="Current implementation status">
+      <article class="panel about-section status-panel">
+        <div class="panel-heading"><div><h2>Current implementation status</h2></div></div>
+        <ul class="project-status-list">
+          <li><span class="status-indicator prototype" aria-hidden="true"></span><span><strong>Trained XGBoost model</strong><small>Maintained separately from this frontend.</small></span></li>
+          <li><span class="status-indicator prototype" aria-hidden="true"></span><span><strong>Frontend prototype</strong><small>Standalone interface; demo interactions only.</small></span></li>
+          <li><span class="status-indicator planned" aria-hidden="true"></span><span><strong>Live capture and flow extraction</strong><small>Under development; no live traffic is captured.</small></span></li>
+          <li><span class="status-indicator planned" aria-hidden="true"></span><span><strong>Model-to-frontend integration</strong><small>Planned; simulated predictions are not model outputs.</small></span></li>
+        </ul>
+      </article>
+
+      <article class="panel about-section future-panel">
+        <div class="panel-heading"><div><h2>Future scope</h2></div></div>
+        <ul class="future-list">
+          <li>Real-time packet capture.</li>
+          <li>Network flow extraction using CICFlowMeter.</li>
+          <li>Integration with the trained XGBoost model.</li>
+          <li>Live attack detection and alerts.</li>
+          <li>Explainable AI analysis using SHAP.</li>
+          <li>Detection reports and alert management.</li>
+        </ul>
+      </article>
+    </section>
+
+    <footer class="footer-note">Academic project prototype · This page documents the intended system and current implementation boundaries.</footer>
+  </main>
+</body>
+</html>
